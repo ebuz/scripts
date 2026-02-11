@@ -68,7 +68,12 @@ class GDriveClient:
         media = MediaIoBaseUpload(dh, mimetype="application/json", resumable=True)
         file = (
             self.service.files()
-            .create(body=file_metadata, media_body=media, fields="id")
+            .create(
+                body=file_metadata,
+                media_body=media,
+                fields="id",
+                supportsAllDrives=True,
+            )
             .execute()
         )
         return file["id"]
@@ -77,14 +82,21 @@ class GDriveClient:
         self, filename, destination_filename=None, folder_id=None, **kwargs
     ):
         file_metadata = {
-            "name": filename if destination_filename is None else destination_filename
+            "name": os.path.basename(filename)
+            if destination_filename is None
+            else destination_filename
         }
         if folder_id:
             file_metadata["parents"] = [folder_id]
         media = MediaFileUpload(filename, mimetype="application/json", resumable=True)
         file = (
             self.service.files()
-            .create(body=file_metadata, media_body=media, fields="id")
+            .create(
+                body=file_metadata,
+                media_body=media,
+                fields="id",
+                supportsAllDrives=True,
+            )
             .execute()
         )
         return file["id"]
@@ -121,4 +133,4 @@ if __name__ == "__main__":
         destination_filename=args.destination_filename,
         folder_id=args.folder_id,
     )
-    print("uploaded file")
+    print(f"uploaded file id={file_id}")
