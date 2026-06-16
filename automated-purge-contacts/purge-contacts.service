@@ -1,0 +1,31 @@
+[Unit]
+Description=Wild Apricot contact archival — purge disengaged lapsed members
+Documentation=https://github.com/ubcsailing/scripts
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+
+# Working directory so relative paths resolve if ever needed
+WorkingDirectory=/opt/purge-contacts
+
+# The script itself
+ExecStart=/opt/purge-contacts/purge_contacts_automated.py
+
+# API key and any other secrets come from this file (chmod 600, root:root)
+EnvironmentFile=/etc/purge-contacts/purge-contacts.env
+
+# Journald logging — structured, timestamped, logrotated automatically
+StandardOutput=journal
+StandardError=journal
+
+# Security hardening
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
