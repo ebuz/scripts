@@ -4,8 +4,8 @@ Documentation=https://github.com/ubcsailing/scripts
 Requires=purge-contacts.service
 
 [Timer]
-# Run at 3:00 AM on the 1st of every month
-OnCalendar=*-*-01 03:00:00
+# Run at 5:00 AM on the 1st of March and October
+OnCalendar=*-03,10-01 05:00:00
 
 # If the system was off, run immediately on next boot (within 5 min)
 Persistent=true
