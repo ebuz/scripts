@@ -43,7 +43,7 @@ parser.add_argument(
     help='Instead of archiving via the API, write selected contact IDs to this CSV '
          'file for comparison with the old script output.')
 parser.add_argument(
-    '--newsletters', type=int, metavar='N', default=5,
+    '--newsletters', type=int, metavar='N', default=6,
     help='Number of recent newsletters to check for engagement (default: 5). '
          'The script checks the last N manually-sent broadcast emails.')
 parser.add_argument(
@@ -61,7 +61,7 @@ AUTH_URL = 'https://oauth.wildapricot.org/auth/token'
 API_ENDPOINT = 'https://api.wildapricot.org'
 
 # How many months back to look for newsletters to check engagement
-NEWSLETTER_LOOKBACK_MONTHS = 12
+NEWSLETTER_LOOKBACK_MONTHS = 6
 # Page size for paginated contact list fetches
 PAGE_SIZE = 100
 
